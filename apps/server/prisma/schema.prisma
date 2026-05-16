@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// @scaffold.label("用户")
+model User {
+  id       String      @id @default(uuid())
+  /// @scaffold.label("邮箱")
+  email    String      @unique
+  /// @scaffold.label("姓名")
+  name     String?
+  /// @scaffold.label("角色")
+  role     String      @default("user")
+  /// @scaffold.hidden
+  /// @scaffold.label("密码")
+  password String
+  /// @scaffold.hidden
+  customers Customer[]
+}
+
+/// @scaffold.label("客户")
+model Customer {
+  /// @scaffold.label("ID")
+  id          String    @id @default(uuid())
+  /// @scaffold.label("客户名称")
+  /// @scaffold.searchable
+  /// @scaffold.ui({ width: 240 })
+  name        String
+  /// @scaffold.label("邮箱")
+  /// @scaffold.type("email")
+  email       String    @unique
+  /// @scaffold.label("电话")
+  /// @scaffold.type("phone")
+  phone       String?
+  /// @scaffold.label("状态")
+  /// @scaffold.type("singleSelect")
+  /// @scaffold.ui({ options: [{ label: "正常", value: "active" }, { label: "归档", value: "archived" }] })
+  status      String    @default("active")
+  /// @scaffold.label("预算")
+  /// @scaffold.type("currency")
+  /// @scaffold.ui({ symbol: "¥", precision: 2 })
+  budget      Decimal?
+  /// @scaffold.label("头像")
+  /// @scaffold.type("image")
+  avatar      String?
+  /// @scaffold.label("备注")
+  /// @scaffold.type("longText")
+  notes       String?
+  /// @scaffold.softDelete
+  /// @scaffold.label("删除时间")
+  deletedAt   DateTime?
+  /// @scaffold.readonly
+  /// @scaffold.label("创建时间")
+  createdAt   DateTime  @default(now())
+  /// @scaffold.readonly
+  /// @scaffold.label("更新时间")
+  updatedAt   DateTime  @updatedAt
+  /// @scaffold.hidden
+  /// @scaffold.readonly
+  createdById String
+  /// @scaffold.hidden
+  createdBy   User      @relation(fields: [createdById], references: [id])
+  /// @scaffold.label("订单")
+  orders      Order[]   @relation("CustomerOrders")
+
+  @@index([email])
+  @@map("customers")
+}
+
+/// @scaffold.label("订单")
+model Order {
+  /// @scaffold.label("ID")
+  id     String   @id @default(uuid())
+  /// @scaffold.label("金额")
+  /// @scaffold.type("currency")
+  /// @scaffold.ui({ symbol: "¥" })
+  amount Decimal
+  /// @scaffold.label("订单状态")
+  /// @scaffold.type("singleSelect")
+  /// @scaffold.ui({ options: ["pending", "paid", "shipped", "cancelled"] })
+  status     String   @default("pending")
+  /// @scaffold.label("客户")
+  customerId String
+  /// @scaffold.hidden
+  customer   Customer @relation("CustomerOrders", fields: [customerId], references: [id])
+  /// @scaffold.readonly
+  /// @scaffold.label("创建时间")
+  createdAt  DateTime @default(now())
+
+  @@map("orders")
+}

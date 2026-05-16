@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scaffold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scaffold}
+      POSTGRES_DB: ${POSTGRES_DB:-scaffold}
+    ports:
+      - "5346:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scaffold}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-scaffold}:${POSTGRES_PASSWORD:-scaffold}@db:5432/${POSTGRES_DB:-scaffold}
+      JWT_SECRET: ${JWT_SECRET:-docker-dev-secret-change-in-production}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3006}
+      PORT: 3006
+    ports:
+      - "3006:3006"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

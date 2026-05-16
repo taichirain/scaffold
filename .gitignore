@@ -1,0 +1,39 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/.turbo/
+
+# Prisma
+apps/server/prisma/dev.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test artifacts
+coverage/
+
+# Turbo
+.turbo/
+
+# User-specific scaffold config (copy from scaffold.config.example.ts)
+/scaffold.config.js
+/scaffold.config.ts

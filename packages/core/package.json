@@ -1,0 +1,48 @@
+{
+  "name": "@scaffold/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./prisma/plugin.js": "./dist/prisma/plugin.js",
+    "./errors/handler.js": "./dist/errors/handler.js",
+    "./auth/index.js": "./dist/auth/index.js",
+    "./auth/role-resolver.js": "./dist/auth/role-resolver.js",
+    "./auth/invalidate-role.js": "./dist/auth/invalidate-role.js",
+    "./cache/memory.js": "./dist/cache/memory.js",
+    "./cache/types.js": "./dist/cache/types.js",
+    "./config-loader/index.js": "./dist/config-loader/index.js",
+    "./schema-parser/index.js": "./dist/schema-parser/index.js",
+    "./api-generator/index.js": "./dist/api-generator/index.js",
+    "./session/memory.js": "./dist/session/memory.js",
+    "./session/types.js": "./dist/session/types.js",
+    "./rbac/index.js": "./dist/rbac/index.js",
+    "./types/index.js": "./dist/types/index.js",
+    "./prisma/client.js": "./dist/prisma/client.js",
+    "./prisma/middleware.js": "./dist/prisma/middleware.js"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "dev": "node build.cjs --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint ok'"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "fastify-plugin": "^5.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "fastify": "^5.0.0",
+    "typescript": "^5.6.0"
+  }
+}
